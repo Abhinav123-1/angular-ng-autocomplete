@@ -1,7 +1,18 @@
 # Angular Autocomplete
-* See [Demo](https://gmerabishvili.github.io/angular-ng-autocomplete/) or try in [Stackblitz](https://stackblitz.com/edit/angular-ng-autocomplete)
-* Example with images [Stackblitz](https://stackblitz.com/edit/angular-ng-autocomplete-with-images)
-* Example with Angular forms API [Stackblitz](https://stackblitz.com/edit/angular-ng-autocomplete-with-forms)
+
+> **Fork notice:** This is an updated fork of [angular-ng-autocomplete](https://github.com/gmerabishvili/angular-autocomplete), originally created by [Giorgi Merabishvili](https://github.com/gmerabishvili). This fork is maintained by [Abhinav123-1](https://github.com/Abhinav123-1) and upgrades the library and demo app to **Angular 22**.
+
+## Live Demo
+
+Try the demo app here: **[https://abhinav123-1.github.io/angular-ng-autocomplete/](https://abhinav123-1.github.io/angular-ng-autocomplete/)**
+
+The demo includes static data, API-driven data, custom filters, infinite scroll, and both template-driven and reactive form examples.
+
+Original project links:
+* [Original demo](https://gmerabishvili.github.io/angular-ng-autocomplete/) by Giorgi Merabishvili
+* [Stackblitz basic example](https://stackblitz.com/edit/angular-ng-autocomplete)
+* [Stackblitz example with images](https://stackblitz.com/edit/angular-ng-autocomplete-with-images)
+* [Stackblitz example with Angular forms API](https://stackblitz.com/edit/angular-ng-autocomplete-with-forms)
 
 
 Table of contents
@@ -12,6 +23,8 @@ Table of contents
   * [Usage](#usage-sample)
   * [API](#api)
   * [Styles](#styles)
+  * [Development and demo](#development-and-demo)
+  * [Credits](#credits)
 
 ## Features
 - [x] Flexible autocomplete with client/server filtering.
@@ -22,6 +35,7 @@ Table of contents
 - [x] Compatible with Angular forms API (Both Reactive and Template-driven forms).
 - [x] Keyboard navigation.
 - [x] Accessibility.
+- [x] Updated for Angular 22 with standalone components and modules support.
 
 ## Getting started
 ### Step 1: Install `angular-ng-autocomplete`:
@@ -30,9 +44,39 @@ Table of contents
 ```shell
 npm i angular-ng-autocomplete
 ```
-### Step 2: Import the AutocompleteLibModule:
-```js
-import {AutocompleteLibModule} from 'angular-ng-autocomplete';
+
+To build and use this Angular 22 fork locally instead:
+```shell
+npm install
+npm run package
+# The package tarball is generated in dist/autocomplete-lib/
+```
+
+### Step 2: Import the standalone component (Angular 22 recommended)
+
+```ts
+import { Component } from '@angular/core';
+import { AutocompleteComponent, HighlightPipe } from 'angular-ng-autocomplete';
+
+@Component({
+  selector: 'app-root',
+  imports: [AutocompleteComponent, HighlightPipe],
+  templateUrl: './app.component.html'
+})
+export class AppComponent {
+  keyword = 'name';
+  data = [
+    { id: 1, name: 'Georgia' },
+    { id: 2, name: 'Usa' },
+    { id: 3, name: 'England' }
+  ];
+}
+```
+
+`AutocompleteLibModule` is still available for NgModule-based applications:
+
+```ts
+import { AutocompleteLibModule } from 'angular-ng-autocomplete';
 
 @NgModule({
   declarations: [AppComponent],
@@ -41,6 +85,7 @@ import {AutocompleteLibModule} from 'angular-ng-autocomplete';
 })
 export class AppModule {}
 ```
+
 ### Usage sample
 
 ```html
@@ -185,18 +230,33 @@ If you are not happy with default styles you can easily override them:
 }
 ```
 
-## Support Angular autocomplete!
-If you do love angular-ng-autocomplete I would appreciate a donation :)
+## Development and demo
+
+This repository contains the library in `projects/autocomplete-lib` and the demo application in `src`.
+
+```shell
+npm install
+npm start          # run the demo app locally at http://localhost:4200
+npm run build      # build the library and demo app
+npm run build_lib  # build the library only
+npm test           # run unit tests
+npm run package    # build the library and create a distributable tarball
+```
+
+The demo is automatically deployed to GitHub Pages from the `master` branch by the workflow in `.github/workflows/deploy-demo.yml`.
+
+To enable it in your fork, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+
+## Credits
+
+- **Original project:** [angular-ng-autocomplete](https://github.com/gmerabishvili/angular-autocomplete) created by [Giorgi Merabishvili](https://www.linkedin.com/in/giorgi-merabishvili-3719a2121/).
+- **Angular 22 update and fork maintenance:** [Abhinav123-1](https://github.com/Abhinav123-1).
+
+If you find this project useful, consider supporting the original author:
 
 [![](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://paypal.me/gmerabishvili?locale.x=en_US)
-
-
-### Author
-* [Giorgi Merabishvili](https://www.linkedin.com/in/giorgi-merabishvili-3719a2121/)
 
 
 ## License
 
 MIT
-
-

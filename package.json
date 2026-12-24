@@ -19,12 +19,18 @@
     "email": "gtmerabishvili@gmail.com",
     "url": "https://www.linkedin.com/in/giorgi-merabishvili-3719a2121/"
   },
+  "contributors": [
+    {
+      "name": "Abhinav123-1",
+      "url": "https://github.com/Abhinav123-1"
+    }
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/gmerabishvili/angular-autocomplete"
+    "url": "https://github.com/Abhinav123-1/angular-ng-autocomplete"
   },
-  "homepage": "https://gmerabishvili.github.io/angular-ng-autocomplete/",
+  "homepage": "https://abhinav123-1.github.io/angular-ng-autocomplete/",
   "scripts": {
     "ng": "ng",
     "prestart": "npm run build_lib",

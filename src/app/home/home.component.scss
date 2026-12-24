@@ -25,3 +25,19 @@
   display: flex;
   justify-content: space-around;
 }
+
+.credits {
+  margin: 40px auto 20px;
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+
+  a {
+    color: #3f51b5;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
