@@ -11,16 +11,7 @@
     "autocomplete-component",
     "ng-autocomplete",
     "auto complete",
-    "autocomplete",
-    "angular-6",
-    "angular-7",
-    "angular-8",
-    "angular-9",
-    "angular-10",
-    "angular-11",
-    "angular-12",
-    "angular-13",
-    "angular-14"
+    "autocomplete"
   ],
   "author": {
     "name": "Giorgi Merabishvili",
@@ -33,8 +24,14 @@
     "url": "https://github.com/gmerabishvili/angular-autocomplete"
   },
   "homepage": "https://gmerabishvili.github.io/angular-ng-autocomplete/",
+  "exports": {
+    ".": "./src/public_api.ts"
+  },
+  "sideEffects": false,
   "peerDependencies": {
-    "@angular/common": "*",
-    "@angular/core": "*"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "rxjs": "^7.8.0"
   }
 }

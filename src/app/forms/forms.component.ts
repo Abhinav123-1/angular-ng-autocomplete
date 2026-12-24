@@ -1,8 +1,12 @@
 import {Component, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {CommonModule} from '@angular/common';
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
+import {RouterLink} from '@angular/router';
+import {AutocompleteLibModule} from 'autocomplete-lib';
 
 @Component({
   selector: 'app-forms',
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, AutocompleteLibModule],
   templateUrl: './forms.component.html',
   styleUrls: ['./forms.component.scss']
 })

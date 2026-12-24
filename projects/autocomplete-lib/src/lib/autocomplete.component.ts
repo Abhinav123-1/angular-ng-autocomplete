@@ -1,5 +1,4 @@
-import {
-  AfterViewInit,
+import {AfterViewInit,
   Component, ContentChild,
   ElementRef,
   EventEmitter, forwardRef,
@@ -11,9 +10,10 @@ import {
   ViewChild,
   ViewEncapsulation
 } from '@angular/core';
+import {CommonModule} from '@angular/common';
 import {fromEvent, Observable} from 'rxjs';
 import {debounceTime, filter, map} from 'rxjs/operators';
-import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
+import {ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR} from '@angular/forms';
 
 /**
  * Keyboard events
@@ -32,6 +32,7 @@ const isTab = keyCode => keyCode === 9;
   selector: 'ng-autocomplete',
   templateUrl: './autocomplete.component.html',
   styleUrls: ['./autocomplete.component.scss'],
+  imports: [CommonModule, FormsModule],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

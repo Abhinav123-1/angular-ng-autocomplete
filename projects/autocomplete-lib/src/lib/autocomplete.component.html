@@ -6,8 +6,9 @@
            attr.aria-label="{{placeholder}}"
            aria-autocomplete="list"
            role="combobox"
-           placeholder={{placeholder}}
-           [(ngModel)]=query
+           placeholder="{{placeholder}}"
+           [(ngModel)]="query"
+           [ngModelOptions]="{standalone: true}"
            (input)="onChange($event)"
            (focus)=handleFocus($event)
            (blur)=onTouched($event)

@@ -1,28 +1,25 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
-    "outDir": "./dist/out-tsc",
-    "sourceMap": true,
-    "declaration": false,
-    "moduleResolution": "node",
-    "emitDecoratorMetadata": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "isolatedModules": true,
     "experimentalDecorators": true,
-    "target": "es2015",
-    "typeRoots": [
-      "node_modules/@types"
-    ],
-    "lib": [
-      "es2018",
-      "dom"
-    ],
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "outDir": "./dist/out-tsc",
     "paths": {
       "autocomplete-lib": [
-        "dist/autocomplete-lib"
+        "./dist/autocomplete-lib"
       ],
       "autocomplete-lib/*": [
-        "dist/autocomplete-lib/*"
+        "./dist/autocomplete-lib/*"
       ]
     }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictTemplates": false
   }
 }

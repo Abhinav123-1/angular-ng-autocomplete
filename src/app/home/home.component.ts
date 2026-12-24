@@ -1,4 +1,7 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {RouterLink} from '@angular/router';
+import {AutocompleteLibModule} from 'autocomplete-lib';
 import {DataService} from '../services/data.service';
 import {Country} from '../models/countries';
 import {Observable} from 'rxjs';
@@ -6,6 +9,7 @@ import {tap} from 'rxjs/operators';
 
 @Component({
   selector: 'app-home',
+  imports: [CommonModule, RouterLink, AutocompleteLibModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
