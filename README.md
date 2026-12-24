@@ -243,9 +243,9 @@ npm test           # run unit tests
 npm run package    # build the library and create a distributable tarball
 ```
 
-The demo is automatically deployed to GitHub Pages from the `master` branch by the workflow in `.github/workflows/deploy-demo.yml`.
+The demo is automatically deployed to the `gh-pages` branch by the workflow in `.github/workflows/deploy-demo.yml`.
 
-To enable it in your fork, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+To enable it in your fork, open **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**, choose branch **gh-pages** and folder **/ (root)**, then save.
 
 ## Credits
 
