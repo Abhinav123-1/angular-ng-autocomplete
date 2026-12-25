@@ -31,6 +31,7 @@ const isTab = keyCode => keyCode === 9;
 
 @Component({
   selector: 'ng-autocomplete',
+  standalone: true,
   templateUrl: './autocomplete.component.html',
   styleUrls: ['./autocomplete.component.scss'],
   imports: [CommonModule, FormsModule, HighlightPipe],

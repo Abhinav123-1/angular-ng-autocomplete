@@ -1,6 +1,6 @@
 # Angular Autocomplete
 
-> **Fork notice:** This is an updated fork of [angular-ng-autocomplete](https://github.com/gmerabishvili/angular-autocomplete), originally created by [Giorgi Merabishvili](https://github.com/gmerabishvili). This fork is maintained by [Abhinav123-1](https://github.com/Abhinav123-1) and upgrades the library and demo app to **Angular 22**.
+> **Fork notice:** This is an updated fork of [angular-ng-autocomplete](https://github.com/gmerabishvili/angular-autocomplete), originally created by [Giorgi Merabishvili](https://github.com/gmerabishvili). This fork is maintained by [Abhinav123-1](https://github.com/Abhinav123-1) and supports **Angular 15 and newer**, with the demo app built using **Angular 22**.
 
 ## Live Demo
 
@@ -35,7 +35,8 @@ Table of contents
 - [x] Compatible with Angular forms API (Both Reactive and Template-driven forms).
 - [x] Keyboard navigation.
 - [x] Accessibility.
-- [x] Updated for Angular 22 with standalone components and modules support.
+- [x] Supports Angular 15 and newer (standalone components and NgModule imports).
+- [x] Demo app updated to Angular 22.
 
 ## Getting started
 ### Step 1: Install `angular-ng-autocomplete`:
@@ -45,14 +46,14 @@ Table of contents
 npm i angular-ng-autocomplete
 ```
 
-To build and use this Angular 22 fork locally instead:
+The package supports Angular 15 and newer. To build and package it locally:
 ```shell
 npm install
 npm run package
 # The package tarball is generated in dist/autocomplete-lib/
 ```
 
-### Step 2: Import the standalone component (Angular 22 recommended)
+### Step 2: Import the standalone component (Angular 15+ recommended)
 
 ```ts
 import { Component } from '@angular/core';

@@ -37,7 +37,7 @@
     "start": "ng serve",
     "prebuild": "npm run build_lib",
     "build": "ng build",
-    "build_lib": "ng build autocomplete-lib",
+    "build_lib": "ng build autocomplete-lib && node scripts/patch-angular15-types.mjs",
     "npm_pack": "cd dist/autocomplete-lib && npm pack",
     "package": "npm run build_lib && npm run npm_pack",
     "watch": "ng build --watch --configuration development",
