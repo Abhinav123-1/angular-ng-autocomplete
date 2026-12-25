@@ -37,13 +37,15 @@ jobs:
 
       - name: Prepare GitHub Pages files
         run: |
-          cp dist/angular-autocomplete/browser/index.html dist/angular-autocomplete/browser/404.html
-          touch dist/angular-autocomplete/browser/.nojekyll
+          mkdir -p deploy/docs
+          cp -R dist/angular-autocomplete/browser/. deploy/docs/
+          cp deploy/docs/index.html deploy/docs/404.html
+          touch deploy/docs/.nojekyll
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist/angular-autocomplete/browser
+          publish_dir: ./deploy
           publish_branch: gh-pages
           force_orphan: true
