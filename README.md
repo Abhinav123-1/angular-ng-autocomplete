@@ -39,11 +39,11 @@ Table of contents
 - [x] Demo app updated to Angular 22.
 
 ## Getting started
-### Step 1: Install `angular-ng-autocomplete`:
+### Step 1: Install `@abhinavc-123/angular-ng-autocomplete`:
 
 #### NPM
 ```shell
-npm i angular-ng-autocomplete
+npm i @abhinavc-123/angular-ng-autocomplete
 ```
 
 The package supports Angular 15 and newer. To build and package it locally:
@@ -57,7 +57,7 @@ npm run package
 
 ```ts
 import { Component } from '@angular/core';
-import { AutocompleteComponent, HighlightPipe } from 'angular-ng-autocomplete';
+import { AutocompleteComponent, HighlightPipe } from '@abhinavc-123/angular-ng-autocomplete';
 
 @Component({
   selector: 'app-root',
@@ -77,7 +77,7 @@ export class AppComponent {
 `AutocompleteLibModule` is still available for NgModule-based applications:
 
 ```ts
-import { AutocompleteLibModule } from 'angular-ng-autocomplete';
+import { AutocompleteLibModule } from '@abhinavc-123/angular-ng-autocomplete';
 
 @NgModule({
   declarations: [AppComponent],
