@@ -1,26 +1,57 @@
-.forms {
-  display: flex;
-  justify-content: space-around;
-  .container {
-    display: flex;
-    .ng-autocomplete {
-      width: 500px;
-    }
-    .btn {
-      background-color: #3f51b5;
-      border: none;
-      color: white;
-      padding: 8px 22px;
-      margin: 5px 10px;
-      text-align: center;
-      text-decoration: none;
-      display: inline-block;
-      font-size: 12px;
-      cursor: pointer;
-      outline: none;
-      &:disabled {
-        background-color: gray;
-      }
-    }
-  }
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:host { display: block; min-height: 100vh; background: #f8f9fc; color: #172033; font-family: 'DM Sans', sans-serif; }
+* { box-sizing: border-box; }
+.forms-page { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+.forms-topbar { height: 78px; border-bottom: 1px solid #e8ebf2; display: flex; align-items: center; justify-content: space-between; }
+.forms-brand { display: flex; align-items: center; gap: 10px; color: #172033; text-decoration: none; font: 800 15px 'Manrope'; }
+.forms-brand-mark { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; background: #4565e8; color: white; font-size: 22px; }
+.back-link { color: #5268d2; text-decoration: none; font-size: 11px; font-weight: 700; }
+.forms-intro { padding: 63px 0 34px; max-width: 650px; }
+.forms-eyebrow, .form-kicker { color: #526be0; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.forms-intro h1 { font: 800 clamp(32px, 5vw, 46px)/1.15 'Manrope'; letter-spacing: -2px; margin: 13px 0 10px; }
+.forms-intro p { color: #7c8699; font-size: 13px; line-height: 1.8; margin: 0; }
+.forms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.form-demo-card { background: white; border: 1px solid #e7eaf1; border-radius: 13px; padding: 25px; box-shadow: 0 7px 22px #1d2b4808; }
+.form-card-heading { display: flex; align-items: center; gap: 12px; }
+.form-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; font-size: 19px; }
+.template-icon { color: #5068dc; background: #edf1ff; }
+.reactive-icon { color: #289c71; background: #e9f7f1; }
+.form-card-heading h2 { font: 700 15px 'Manrope'; margin: 4px 0 0; color: #25314a; }
+.form-kicker { font-size: 8px; color: #929bad; }
+.form-description { color: #818a9c; font-size: 11px; line-height: 1.75; min-height: 39px; margin: 17px 0 22px; }
+code { color: #4c62ce; background: #f0f2ff; border-radius: 4px; padding: 2px 4px; font-size: 10px; }
+.form-demo-card label { display: block; color: #46526a; font-size: 10px; font-weight: 700; margin-bottom: 9px; }
+.required-mark { color: #d65c66; }
+.ng-autocomplete { width: 100%; }
+:host ::ng-deep ng-autocomplete .autocomplete-container { border-radius: 7px; }
+:host ::ng-deep ng-autocomplete .autocomplete-container .input-container input { border-radius: 7px; font-family: 'DM Sans', sans-serif; font-size: 12px; }
+:host ::ng-deep ng-autocomplete .autocomplete-container .suggestions-container { border-radius: 8px; box-shadow: 0 12px 28px #1e2d4b18; border: 1px solid #e8ebf2; }
+.form-actions { display: flex; align-items: center; gap: 9px; margin-top: 19px; }
+.form-submit, .form-reset { border: 0; border-radius: 7px; min-height: 37px; padding: 0 13px; cursor: pointer; font: 700 10px 'DM Sans'; }
+.form-submit { color: white; background: #4565e8; box-shadow: 0 5px 12px #4565e82c; }
+.form-submit span { margin-left: 9px; }
+.form-submit:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.form-reset { color: #707b90; background: #f3f5f9; }
+.validation-message { margin-top: 8px; color: #c4515d; font-size: 10px; }
+.value-preview { background: #f8f9fc; border: 1px solid #edf0f5; border-radius: 8px; margin-top: 23px; padding: 13px 14px; }
+.value-label { color: #929bad; font-size: 8px; font-weight: 800; letter-spacing: 1.1px; }
+.value-preview pre { color: #4b5870; font: 10px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; margin: 8px 0 0; }
+.forms-tip { display: flex; align-items: flex-start; gap: 12px; margin-top: 23px; padding: 15px 18px; background: #eef2ff; border: 1px solid #e1e7ff; border-radius: 9px; color: #5368c7; }
+.forms-tip > span { font-size: 17px; }
+.forms-tip p { color: #64719c; font-size: 10px; line-height: 1.7; margin: 0; }
+.forms-tip strong { color: #4057bb; margin-right: 4px; }
+.forms-footer { display: flex; justify-content: space-between; gap: 15px; padding: 30px 0; color: #9aa2b1; font-size: 9px; }
+.forms-footer a { color: #536bd9; text-decoration: none; font-weight: 700; }
+@media (max-width: 700px) {
+  .forms-page { width: calc(100% - 30px); }
+  .forms-intro { padding: 48px 0 27px; }
+  .forms-grid { grid-template-columns: 1fr; }
+  .form-demo-card { padding: 20px; }
+}
+@media (max-width: 420px) {
+  .forms-topbar { height: 67px; }
+  .forms-brand { font-size: 13px; }
+  .back-link { font-size: 10px; }
+  .forms-footer { flex-direction: column; }
 }

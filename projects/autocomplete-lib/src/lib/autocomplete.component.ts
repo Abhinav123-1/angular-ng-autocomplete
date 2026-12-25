@@ -14,6 +14,7 @@ import {CommonModule} from '@angular/common';
 import {fromEvent, Observable} from 'rxjs';
 import {debounceTime, filter, map} from 'rxjs/operators';
 import {ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR} from '@angular/forms';
+import {HighlightPipe} from './highlight.pipe';
 
 /**
  * Keyboard events
@@ -32,7 +33,7 @@ const isTab = keyCode => keyCode === 9;
   selector: 'ng-autocomplete',
   templateUrl: './autocomplete.component.html',
   styleUrls: ['./autocomplete.component.scss'],
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, HighlightPipe],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

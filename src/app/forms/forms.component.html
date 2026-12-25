@@ -1,71 +1,93 @@
-<button class="btn" type="button" [routerLink]="['/home']">Back</button>
+<main class="forms-page">
+  <header class="forms-topbar">
+    <a class="forms-brand" routerLink="/home"><span class="forms-brand-mark">⌕</span> ng-autocomplete</a>
+    <a class="back-link" routerLink="/home">← Back to playground</a>
+  </header>
 
-<div class="forms">
-  <div class="template-driven-form">
-    <h3> Template Driven Forms</h3>
-    <pre>{{ form.value | json }}</pre>
-    <form #form="ngForm" (ngSubmit)="submitTemplateForm(form.value)">
-      <div class="container">
+  <section class="forms-intro">
+    <div class="forms-eyebrow">INTEGRATION EXAMPLES</div>
+    <h1>Works with your forms.</h1>
+    <p>Use ng-autocomplete with Angular template-driven forms or reactive forms. Both examples below are fully interactive.</p>
+  </section>
+
+  <section class="forms-grid">
+    <article class="form-demo-card">
+      <div class="form-card-heading">
+        <span class="form-icon template-icon">⌘</span>
+        <div><span class="form-kicker">OPTION 01</span><h2>Template-driven forms</h2></div>
+      </div>
+      <p class="form-description">Bind the component with <code>[(ngModel)]</code> and submit the selected value with your form.</p>
+      <form #form="ngForm" (ngSubmit)="submitTemplateForm(form.value)">
+        <label for="template-country">Country</label>
         <div class="ng-autocomplete">
           <ng-autocomplete #ngAutoComplete
                            [data]="countriesTemplate"
                            name="name"
                            [(ngModel)]="name"
                            [initialValue]=""
-                           [placeholder]="placeholder"
+                           [placeholder]="'Select a country'"
                            [searchKeyword]="keyword"
                            historyIdentifier="countriesTemplateList"
                            [historyHeading]="historyHeading"
                            historyListMaxNumber="3"
-                           notFoundText="Not found"
+                           notFoundText="No country found"
                            [itemTemplate]="itemTemplate"
                            [notFoundTemplate]="notFoundTemplate">
           </ng-autocomplete>
-
-          <ng-template #itemTemplate let-item>
-            <a [innerHTML]="item"></a>
-          </ng-template>
-
-          <ng-template #notFoundTemplate let-notFound>
-            <div [innerHTML]="notFound"></div>
-          </ng-template>
+          <ng-template #itemTemplate let-item><a [innerHTML]="item"></a></ng-template>
+          <ng-template #notFoundTemplate let-notFound><div [innerHTML]="notFound"></div></ng-template>
         </div>
-        <button class="btn" type="submit">Submit</button>
+        <div class="form-actions">
+          <button class="form-submit" type="submit">Submit form <span>→</span></button>
+          <button class="form-reset" type="button" (click)="reset()">Reset</button>
+        </div>
+      </form>
+      <div class="value-preview">
+        <span class="value-label">FORM VALUE</span>
+        <pre>{{ form.value | json }}</pre>
       </div>
-    </form>
-  </div>
+    </article>
 
-  <div class="reactive-form">
-    <h3> Reactive Forms</h3>
-    <pre>{{ reactiveForm.value | json }}</pre>
-    <form autocomplete="off" novalidate [formGroup]="reactiveForm" (ngSubmit)="submitReactiveForm()">
-      <div class="container">
+    <article class="form-demo-card">
+      <div class="form-card-heading">
+        <span class="form-icon reactive-icon">⌁</span>
+        <div><span class="form-kicker">OPTION 02</span><h2>Reactive forms</h2></div>
+      </div>
+      <p class="form-description">Connect with <code>formControlName</code> and let Angular manage validation and form state.</p>
+      <form autocomplete="off" novalidate [formGroup]="reactiveForm" (ngSubmit)="submitReactiveForm()">
+        <label for="reactive-country">Country <span class="required-mark">*</span></label>
         <div class="ng-autocomplete">
           <ng-autocomplete #ngAutoCompleteReactive
                            [data]="countriesReactive"
                            formControlName="name"
                            [initialValue]=""
-                           [placeholder]="placeholder"
+                           [placeholder]="'Select a country'"
                            [searchKeyword]="keyword"
                            historyIdentifier="countriesReactiveList"
                            [historyHeading]="historyHeading"
                            historyListMaxNumber="3"
-                           notFoundText="Not found"
+                           notFoundText="No country found"
                            [itemTemplate]="itemTemplateReactive"
                            [notFoundTemplate]="notFoundTemplate">
           </ng-autocomplete>
-
-          <ng-template #itemTemplateReactive let-item>
-            <a [innerHTML]="item.name"></a>
-          </ng-template>
-
-          <ng-template #notFoundTemplate let-notFound>
-            <div [innerHTML]="notFound"></div>
-          </ng-template>
+          <ng-template #itemTemplateReactive let-item><a [innerHTML]="item.name"></a></ng-template>
+          <ng-template #notFoundTemplate let-notFound><div [innerHTML]="notFound"></div></ng-template>
         </div>
-        <button class="btn" type="submit" [disabled]="reactiveForm.invalid">Submit</button>
+        <div class="validation-message" *ngIf="reactiveForm.get('name')?.invalid && reactiveForm.get('name')?.touched">
+          Please select a country before submitting.
+        </div>
+        <div class="form-actions">
+          <button class="form-submit" type="submit" [disabled]="reactiveForm.invalid">Submit form <span>→</span></button>
+          <button class="form-reset" type="button" (click)="reactiveForm.reset()">Reset</button>
+        </div>
+      </form>
+      <div class="value-preview">
+        <span class="value-label">FORM VALUE</span>
+        <pre>{{ reactiveForm.value | json }}</pre>
       </div>
-    </form>
-  </div>
-</div>
+    </article>
+  </section>
 
+  <div class="forms-tip"><span>✦</span><p><strong>Good to know</strong> ng-autocomplete implements Angular's ControlValueAccessor interface, so it can participate in both form approaches.</p></div>
+  <footer class="forms-footer"><span>ng-autocomplete · Angular component</span><a routerLink="/home">Explore all examples →</a></footer>
+</main>

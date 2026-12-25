@@ -1,181 +1,299 @@
-<button class="btn" type="button" [routerLink]="['/forms']">Example with forms</button>
+<main class="site-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/home" aria-label="NG Autocomplete home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>ng-autocomplete</span>
+      <span class="version-tag">v2</span>
+    </a>
 
-<div class="example">
-  <div class="static">
-    <h3>Static data</h3>
-    <div class="control-buttons">
-      <button class="btn" type="button" (click)="openStaticPanel($event)">Open</button>
-      <button class="btn" type="button" (click)="closeStaticPanel($event)">Close</button>
-      <button class="btn" type="button" (click)="focusStaticPanel($event)">Focus</button>
-      <button class="btn" type="button" (click)="clearStatic($event)">Clear</button>
-      <button class="btn" type="button" (click)="clearAndCloseStatic()">Clear & Close</button>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="nav-link active" routerLink="/home">Playground</a>
+      <a class="nav-link" routerLink="/forms">Forms</a>
+      <a class="nav-link github-link" href="https://github.com/Abhinav123-1/angular-ng-autocomplete"
+         target="_blank" rel="noopener">
+        <span class="github-mark">⌘</span> GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ANGULAR COMPONENT · OPEN SOURCE</div>
+      <h1>Autocomplete that<br><span>just feels right.</span></h1>
+      <p class="hero-description">
+        A flexible, lightweight autocomplete component for Angular.
+        Explore live examples, try the interactions and find the setup that fits your app.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#playground">Explore the demo <span>↓</span></a>
+        <a class="secondary-action" href="https://github.com/Abhinav123-1/angular-ng-autocomplete"
+           target="_blank" rel="noopener">View source <span>↗</span></a>
+      </div>
+      <div class="hero-meta">
+        <span><i class="meta-check">✓</i> Keyboard friendly</span>
+        <span><i class="meta-check">✓</i> Custom templates</span>
+        <span><i class="meta-check">✓</i> Forms support</span>
+      </div>
     </div>
 
-    <div class="ng-autocomplete">
-      <ng-autocomplete #ngAutoCompleteStatic
-                       [data]="countries"
-                       [searchKeyword]="keyword"
-                       [initialValue]="initialValue"
-                       [focusFirst]="true"
-                       [placeholder]="placeholder"
-                       (selected)='selectEvent($event)'
-                       (inputChanged)='changeEventStatic($event)'
-                       (inputFocused)='focusEventStatic($event)'
-                       (inputCleared)='clearEventStatic()'
-                       (scrolledToEnd)='scrollToEndStatic()'
-                       (opened)="openedStatic()"
-                       (closed)="closedStatic()"
-                       historyIdentifier="countryList"
-                       [historyHeading]="historyHeading"
-                       historyListMaxNumber="15"
-                       notFoundText="Not found"
-                       minQueryLength="1"
-                       [itemTemplate]="itemTemplateStatic"
-                       [notFoundTemplate]="notFoundTemplate">
-      </ng-autocomplete>
-
-      <ng-template #itemTemplateStatic let-item>
-        <a [innerHTML]="item.name"></a>
-      </ng-template>
-
-      <ng-template #notFoundTemplate let-notFound>
-        <div [innerHTML]="notFound"></div>
-      </ng-template>
+    <div class="hero-preview">
+      <div class="preview-window">
+        <div class="window-bar">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span>Live component preview</span>
+          <span class="live-indicator">LIVE</span>
+        </div>
+        <div class="preview-content">
+          <div class="preview-label">COUNTRY SELECTOR</div>
+          <div class="preview-input">
+            <span class="search-icon">⌕</span>
+            <span>Ind</span>
+            <span class="cursor"></span>
+            <span class="input-chevron">⌄</span>
+          </div>
+          <div class="preview-results">
+            <div class="preview-result selected"><span class="flag">🇮🇳</span><span><b>India</b><small>South Asia</small></span><span class="result-check">✓</span></div>
+            <div class="preview-result"><span class="flag">🇮🇩</span><span><b>Indonesia</b><small>Southeast Asia</small></span></div>
+            <div class="preview-result"><span class="flag">🇮🇳</span><span><b>Indian Ocean Islands</b><small>Region</small></span></div>
+          </div>
+          <div class="preview-foot"><span>↑ ↓ to navigate</span><span>↵ to select</span><span>esc to close</span></div>
+        </div>
+      </div>
+      <div class="floating-note note-top"><span class="note-icon">✦</span> Smart filtering</div>
+      <div class="floating-note note-bottom"><span class="note-pulse"></span> Built for Angular</div>
     </div>
-  </div>
+  </section>
 
-  <div class="api">
-    <h3>API data (Filter on server)</h3>
-    <div class="control-buttons">
-      <button class="btn" type="button" (click)="openApiPanel($event)">Open</button>
-      <button class="btn" type="button" (click)="closeApiPanel($event)">Close</button>
-      <button class="btn" type="button" (click)="focusApiPanel($event)">Focus</button>
-    </div>
+  <section class="quick-strip" aria-label="Component highlights">
+    <div><strong>Simple</strong><span>Easy to integrate</span></div>
+    <div><strong>Flexible</strong><span>Customize the experience</span></div>
+    <div><strong>Accessible</strong><span>Keyboard interactions</span></div>
+    <div><strong>Form ready</strong><span>Template & reactive forms</span></div>
+  </section>
 
-    <div class="ng-autocomplete">
-      <ng-autocomplete #ngAutoCompleteApi
-                       [data]="items"
-                       [searchKeyword]="keyword"
-                       [placeholder]="placeholder"
-                       (selected)='selectEvent($event)'
-                       (inputChanged)='onChangeSearch($event)'
-                       (inputFocused)='focusedEventApi($event)'
-                       (inputCleared)='clearEventApi()'
-                       (scrolledToEnd)='scrollToEndApi()'
-                       (opened)="openedEventApi()"
-                       (closed)="closedEventApi()"
-                       historyIdentifier="reposList"
-                       [historyHeading]="historyHeading"
-                       historyListMaxNumber="5"
-                       notFoundText="Not found"
-                       [isLoading]="isLoading"
-                       debounceTime="700"
-                       [itemTemplate]="itemTemplateApi"
-                       [notFoundTemplate]="notFoundTemplate">
-      </ng-autocomplete>
-
-      <ng-template #itemTemplateApi let-item>
-        <a [innerHTML]="item.name"></a>
-      </ng-template>
-
-      <ng-template #notFoundTemplate let-notFound>
-        <div [innerHTML]="notFound"></div>
-      </ng-template>
-    </div>
-  </div>
-
-  <div class="api">
-    <h3>API data (Filter on local)</h3>
-    <div class="control-buttons">
-      <button class="btn" type="button" (click)="openUserPanel($event)">Open</button>
-      <button class="btn" type="button" (click)="closeUserPanel($event)">Close</button>
-      <button class="btn" type="button" (click)="focusUserPanel($event)">Focus</button>
+  <section class="playground-section" id="playground">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow section-eyebrow">TRY IT YOURSELF</div>
+        <h2>Explore the playground</h2>
+        <p>Each example demonstrates a different way to use the component. Type, select, clear and explore.</p>
+      </div>
+      <a class="text-link" routerLink="/forms">See form examples <span>→</span></a>
     </div>
 
-    <div class="ng-autocomplete">
-      <ng-autocomplete #userAuto
-                       [data]="users$ | async"
-                       [searchKeyword]="keyword"
-                       [initialValue]="userInitialValue"
-                       [placeholder]="placeholder"
-                       (inputFocused)='userFocused($event)'
-                       (selected)='selectUser($event)'
-                       (inputChanged)='onUserChange($event)'
-                       (scrolledToEnd)='scrollToEndUsers()'
-                       notFoundText="User not found"
-                       [itemTemplate]="itemTemplateApi"
-                       [notFoundTemplate]="notFoundTemplate">
-      </ng-autocomplete>
+    <div class="example-grid">
+      <article class="demo-card featured-card">
+        <div class="card-heading">
+          <div class="card-icon static-icon">⌕</div>
+          <div><div class="card-kicker">01 · LOCAL DATA</div><h3>Static data</h3></div>
+          <span class="card-status">{{ countries.length }} countries</span>
+        </div>
+        <p class="card-description">Search through {{ countries.length }} local countries by name. Selection history is enabled in this example.</p>
+        <div class="demo-field">
+          <label for="static-demo">Choose a country (try “un”, “an” or “ge”)</label>
+          <div class="ng-autocomplete">
+            <ng-autocomplete #ngAutoCompleteStatic
+                             [data]="countries"
+                             [searchKeyword]="keyword"
+                             [initialValue]="initialValue"
+                             [focusFirst]="true"
+                             [placeholder]="placeholder"
+                             (selected)='selectEvent($event)'
+                             (inputChanged)='changeEventStatic($event)'
+                             (inputFocused)='focusEventStatic($event)'
+                             (inputCleared)='clearEventStatic()'
+                             (scrolledToEnd)='scrollToEndStatic()'
+                             (opened)="openedStatic()"
+                             (closed)="closedStatic()"
+                             historyIdentifier="countryList"
+                             [historyHeading]="historyHeading"
+                             historyListMaxNumber="15"
+                             notFoundText="Not found"
+                             minQueryLength="1"
+                             [itemTemplate]="itemTemplateStatic"
+                             [notFoundTemplate]="notFoundTemplate">
+            </ng-autocomplete>
+            <ng-template #itemTemplateStatic let-item>
+              <div class="demo-item">
+                <a [innerHTML]="item.name"></a>
+                <span class="demo-item-meta">{{ item.region || '—' }} · {{ item.population }}M people</span>
+              </div>
+            </ng-template>
+            <ng-template #notFoundTemplate let-notFound><div [innerHTML]="notFound"></div></ng-template>
+          </div>
+        </div>
+        <div class="control-area">
+          <span class="control-label">PANEL CONTROLS</span>
+          <div class="control-buttons">
+            <button class="demo-button" type="button" (click)="openStaticPanel($event)">Open</button>
+            <button class="demo-button" type="button" (click)="closeStaticPanel($event)">Close</button>
+            <button class="demo-button" type="button" (click)="focusStaticPanel($event)">Focus</button>
+            <button class="demo-button subtle-button" type="button" (click)="clearStatic($event)">Clear</button>
+            <button class="demo-button subtle-button" type="button" (click)="clearAndCloseStatic()">Clear & close</button>
+          </div>
+        </div>
+        <div class="card-caption"><span class="caption-dot"></span> {{ countries.length }} countries with region &amp; population metadata</div>
+      </article>
 
-      <ng-template #itemTemplateApi let-item>
-        <a [innerHTML]="item.name"></a>
-      </ng-template>
+      <article class="demo-card">
+        <div class="card-heading">
+          <div class="card-icon api-icon">↗</div>
+          <div><div class="card-kicker">02 · REMOTE DATA</div><h3>API search</h3></div>
+          <span class="card-status">{{ isLoading ? 'Loading…' : items.length + ' results' }}</span>
+        </div>
+        <p class="card-description">Search GitHub repositories by name as you type. A loading indicator appears while the request is in progress, and scrolling loads more pages.</p>
+        <div class="demo-field">
+          <label>Search GitHub repositories (try “angular”, “react” or “vue”)</label>
+          <div class="ng-autocomplete">
+            <ng-autocomplete #ngAutoCompleteApi
+                             [data]="items"
+                             [searchKeyword]="keyword"
+                             [placeholder]="'Search repositories, e.g. angular'"
+                             (selected)='selectEvent($event)'
+                             (inputChanged)='onChangeSearch($event)'
+                             (inputFocused)='focusedEventApi($event)'
+                             (inputCleared)='clearEventApi()'
+                             (scrolledToEnd)='scrollToEndApi()'
+                             (opened)="openedEventApi()"
+                             (closed)="closedEventApi()"
+                             historyIdentifier="reposList"
+                             [historyHeading]="historyHeading"
+                             historyListMaxNumber="5"
+                             [notFoundText]="isApiError ? 'Unable to load GitHub repositories — focus to retry' : 'No repositories found'"
+                             [isLoading]="isLoading"
+                             debounceTime="700"
+                             [itemTemplate]="itemTemplateRepo"
+                             [notFoundTemplate]="notFoundTemplate">
+            </ng-autocomplete>
+            <ng-template #itemTemplateRepo let-item>
+              <div class="demo-item">
+                <a [innerHTML]="item.name"></a>
+                <span class="demo-item-meta">{{ item.full_name }} · ★ {{ item.stargazers_count | number }} · {{ item.language || 'Unknown language' }}</span>
+                <span class="demo-item-desc">{{ item.description || 'No description provided.' }}</span>
+              </div>
+            </ng-template>
+            <ng-template #notFoundTemplate let-notFound><div [innerHTML]="notFound"></div></ng-template>
+          </div>
+        </div>
+        <div class="control-area">
+          <span class="control-label">PANEL CONTROLS</span>
+          <div class="control-buttons">
+            <button class="demo-button" type="button" (click)="openApiPanel($event)">Open</button>
+            <button class="demo-button" type="button" (click)="closeApiPanel($event)">Close</button>
+            <button class="demo-button" type="button" (click)="focusApiPanel($event)">Focus</button>
+          </div>
+        </div>
+        <div class="card-caption"><span class="caption-dot blue-dot"></span> Debounced remote search with live metadata &amp; infinite scroll</div>
+      </article>
 
-      <ng-template #notFoundTemplate let-notFound>
-        <div [innerHTML]="notFound"></div>
-      </ng-template>
+      <article class="demo-card">
+        <div class="card-heading">
+          <div class="card-icon people-icon">◎</div>
+          <div><div class="card-kicker">03 · LOCAL FILTER</div><h3>Users directory</h3></div>
+          <span class="card-status">50 API users</span>
+        </div>
+        <p class="card-description">Load 50 users from a public API and let the component filter the directory locally by name.</p>
+        <div class="demo-field">
+          <label>Find a user (try “em”, “an” or “son”)</label>
+          <div class="ng-autocomplete">
+            <ng-autocomplete #userAuto
+                             [data]="users$ | async"
+                             [searchKeyword]="keyword"
+                             [initialValue]="userInitialValue"
+                             [placeholder]="'Search users'"
+                             (inputFocused)='userFocused($event)'
+                             (selected)='selectUser($event)'
+                             (inputChanged)='onUserChange($event)'
+                             (scrolledToEnd)='scrollToEndUsers()'
+                             notFoundText="No users found"
+                             [itemTemplate]="itemTemplateUsers"
+                             [notFoundTemplate]="notFoundTemplate">
+            </ng-autocomplete>
+            <ng-template #itemTemplateUsers let-item>
+              <div class="demo-item">
+                <a [innerHTML]="item.name"></a>
+                <span class="demo-item-meta">{{ item.email }}</span>
+                <span class="demo-item-desc">{{ item.role }} · {{ item.company }} · {{ item.city }}</span>
+              </div>
+            </ng-template>
+            <ng-template #notFoundTemplate let-notFound><div [innerHTML]="notFound"></div></ng-template>
+          </div>
+        </div>
+        <div class="control-area">
+          <span class="control-label">PANEL CONTROLS</span>
+          <div class="control-buttons">
+            <button class="demo-button" type="button" (click)="openUserPanel($event)">Open</button>
+            <button class="demo-button" type="button" (click)="closeUserPanel($event)">Close</button>
+            <button class="demo-button" type="button" (click)="focusUserPanel($event)">Focus</button>
+          </div>
+        </div>
+        <div class="card-caption"><span class="caption-dot purple-dot"></span> Observable source with local filtering across 50 users</div>
+      </article>
     </div>
-  </div>
-</div>
+  </section>
 
-<br>
-<h2 style="text-align: center">Custom filters</h2>
-
-<!--Custom filters-->
-<div class="custom-filters">
-  <div class="static">
-    <h4>Static data with custom filter (e.g. case-sensitive)</h4>
-
-    <div class="ng-autocomplete">
-      <ng-autocomplete
-        [data]="countries"
-        [searchKeyword]="keyword"
-        [customFilter]="customFilter"
-        [placeholder]="placeholder"
-        [itemTemplate]="itemTemplateStatic"
-        [notFoundTemplate]="notFoundTemplate">
-      </ng-autocomplete>
-
-      <ng-template #itemTemplateStatic let-item>
-        <a [innerHTML]="item.name"></a>
-      </ng-template>
-
-      <ng-template #notFoundTemplate let-notFound>
-        <div [innerHTML]="notFound"></div>
-      </ng-template>
+  <section class="custom-section">
+    <div class="section-heading compact-heading">
+      <div>
+        <div class="eyebrow section-eyebrow">GO BEYOND THE DEFAULT</div>
+        <h2>Custom filtering</h2>
+        <p>Plug in your own filtering logic to shape the results exactly how your application needs.</p>
+      </div>
     </div>
-  </div>
-
-  <div class="api">
-    <h4>API data (Disable local filter, you should change the data by re-fetching the data from server)</h4>
-
-    <div class="ng-autocomplete">
-      <ng-autocomplete
-        [data]="users$ | async"
-        [searchKeyword]="keyword"
-        [customFilter]="disableFilter"
-        [placeholder]="placeholder"
-        [itemTemplate]="itemTemplateApi"
-        [notFoundTemplate]="notFoundTemplate">
-      </ng-autocomplete>
-
-      <ng-template #itemTemplateApi let-item>
-        <a [innerHTML]="item.name"></a>
-      </ng-template>
-
-      <ng-template #notFoundTemplate let-notFound>
-        <div [innerHTML]="notFound"></div>
-      </ng-template>
+    <div class="custom-grid">
+      <article class="custom-card">
+        <div class="custom-card-top"><span class="mini-icon">Aa</span><div><h3>Custom filter by name or region</h3><span>Transform how local results are matched</span></div></div>
+        <div class="ng-autocomplete">
+          <ng-autocomplete [data]="countries" [searchKeyword]="keyword"
+                           [customFilter]="customFilter" [placeholder]="'Try a country or region (e.g. asia)'"
+                           [itemTemplate]="itemTemplateStatic" [notFoundTemplate]="notFoundTemplate">
+          </ng-autocomplete>
+          <ng-template #itemTemplateStatic let-item>
+            <div class="demo-item">
+              <a [innerHTML]="item.name"></a>
+              <span class="demo-item-meta">{{ item.region || '—' }} · {{ item.population }}M people</span>
+            </div>
+          </ng-template>
+          <ng-template #notFoundTemplate let-notFound><div [innerHTML]="notFound"></div></ng-template>
+        </div>
+        <p class="custom-hint">Searches both the country name and region instead of matching the name only.</p>
+      </article>
+      <article class="custom-card">
+        <div class="custom-card-top"><span class="mini-icon server-mini">⌁</span><div><h3>Disable local filtering</h3><span>Use results returned directly by your API</span></div></div>
+        <div class="ng-autocomplete">
+          <ng-autocomplete [data]="users$ | async" [searchKeyword]="keyword"
+                           [customFilter]="disableFilter" [placeholder]="'Browse 50 API users'"
+                           [itemTemplate]="itemTemplateUsers" [notFoundTemplate]="notFoundTemplate">
+          </ng-autocomplete>
+          <ng-template #itemTemplateUsers let-item>
+            <div class="demo-item">
+              <a [innerHTML]="item.name"></a>
+              <span class="demo-item-meta">{{ item.email }}</span>
+              <span class="demo-item-desc">{{ item.role }} · {{ item.company }} · {{ item.city }}</span>
+            </div>
+          </ng-template>
+          <ng-template #notFoundTemplate let-notFound><div [innerHTML]="notFound"></div></ng-template>
+        </div>
+        <p class="custom-hint">Returns the supplied API items unchanged when the server handles filtering.</p>
+      </article>
     </div>
-  </div>
-</div>
+  </section>
 
-<footer class="credits">
-  <p>
-    Original project by
-    <a href="https://github.com/gmerabishvili/angular-autocomplete" target="_blank" rel="noopener">Giorgi Merabishvili</a>.
-    Angular 22 fork maintained by
-    <a href="https://github.com/Abhinav123-1" target="_blank" rel="noopener">Abhinav123-1</a>.
-    <a href="https://github.com/Abhinav123-1/angular-ng-autocomplete" target="_blank" rel="noopener">Source on GitHub</a>.
-  </p>
-</footer>
+  <section class="cta-section">
+    <div>
+      <div class="eyebrow">READY TO BUILD?</div>
+      <h2>Bring better search to your Angular app.</h2>
+      <p>Explore the source, install the package and make autocomplete your own.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="https://www.npmjs.com/package/angular-ng-autocomplete" target="_blank" rel="noopener" class="primary-action">View on npm ↗</a>
+      <a href="https://github.com/Abhinav123-1/angular-ng-autocomplete" target="_blank" rel="noopener" class="cta-secondary">Contribute on GitHub ↗</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <a class="footer-brand" routerLink="/home"><span class="brand-mark small-mark"><span></span><span></span><span></span></span> ng-autocomplete</a>
+    <p>Original project by <a href="https://github.com/gmerabishvili/angular-autocomplete" target="_blank" rel="noopener">Giorgi Merabishvili</a>. Angular 22 updates by <a href="https://github.com/Abhinav123-1" target="_blank" rel="noopener">Abhinav123-1</a>.</p>
+    <a href="https://github.com/Abhinav123-1/angular-ng-autocomplete" target="_blank" rel="noopener">Open source on GitHub ↗</a>
+  </footer>
+</main>
