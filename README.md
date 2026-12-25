@@ -246,17 +246,12 @@ npm run package    # build the library and create a distributable tarball
 
 The demo is automatically deployed to the `gh-pages` branch by the workflow in `.github/workflows/deploy-demo.yml`.
 
-To enable it in your fork, open **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**, choose branch **gh-pages** and folder **/ (root)**, then save.
+To enable it in your fork, open **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch**, choose branch **gh-pages** and folder **/docs**, then save.
 
 ## Credits
 
 - **Original project:** [angular-ng-autocomplete](https://github.com/gmerabishvili/angular-autocomplete) created by [Giorgi Merabishvili](https://www.linkedin.com/in/giorgi-merabishvili-3719a2121/).
 - **Angular 22 update and fork maintenance:** [Abhinav123-1](https://github.com/Abhinav123-1).
-
-If you find this project useful, consider supporting the original author:
-
-[![](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://paypal.me/gmerabishvili?locale.x=en_US)
-
 
 ## License
 
